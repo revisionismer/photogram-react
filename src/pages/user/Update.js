@@ -179,7 +179,7 @@ const Update = () => {
                             <img className="profile-image" src={user.profileImageUrl === null ? Person : "/profileImg/" + user.profileImageUrl} id="userProfileImage" alt='' />
                         </div>
                         <div className="item__username">
-                            <h2>{user.username != null ? user.username : ""}</h2>
+                            <h2>{user?.username?.length > 20 ? `${user.username.slice(0, 20)}...` : user?.username}</h2>
                         </div>
                     </div>
                     {/*프로필셋팅 아이디영역end*/}

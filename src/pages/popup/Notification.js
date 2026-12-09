@@ -27,7 +27,7 @@ const Notification = () => {
                         </div>
                     </div>
                     <div className='notificationSection__subscribe'>
-                        <button className="cta">구독하기</button>
+                        <button className="cta">구독취소</button>
                     </div>
                 </div>
                 <div className='notificationSection__cart love_story'>

@@ -7,6 +7,10 @@
   grid-template-columns: 1fr 5fr;
 
   padding-top: 54px;
+
+  border-left :1px solid gainsboro;
+
+  min-height: 150vh;
 }
 
 /*컨테이너*/
@@ -18,40 +22,43 @@
   margin-left: 30px;
 }
 
-/* 2024-09-04 */
-
+/* nav Menu */
 .main .navMenu {
-    display: flex;
-    justify-content: center; 
-
-    width: 200px;
-
-    border: 1px solid rgb(219, 219, 219);
+  width: 180px;
+  height: 100%;
 }
 
 .main .navMenu .nav {
-    padding: 30px 0px 20px 24px;
-    min-height: 80vh;
-    
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: fixed;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 200px;                 /* navMenu 폭과 맞춤 */
+  box-sizing: border-box;
+  padding: 30px 0 20px 24px;
 
-    bottom: 20vh;
-  
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main .navMenu .nav a {
+  color: black;
+  text-decoration: none;
 }
 
 .main .navMenu .nav li {
+  text-align: center;
   margin-bottom: 25px;
 }
 
-.main .navMenu .nav .nav__menu {
-  padding-bottom: 20px;
+.main .nav__menu {
+  display: flex;
+  justify-content: left;
+  margin-left: 20px;
 }
 
+/* 메인 메뉴 */
 .main .navMenu .nav .nav__menu a {
-  color: black;
   font-size: 18px;
   font-weight: 400;
 }
@@ -60,16 +67,13 @@
   margin-right: 10px;
 }
 
-
+/* 더보기 */
 .main .navMenu .nav .nav__more {
+  position: relative;           /* 드롭다운 기준을 여기로 */
   width: 130px;
-  
 }
 
 .main .navMenu .nav .nav__more a {
-  color: black;
-  width: 100px;
-
   font-size: 14px;
   font-weight: 300;
 }
@@ -77,39 +81,36 @@
 .main .navMenu .nav .nav__more .nav__more__btn {
   margin-right: 10px;
   cursor: pointer;
-
-  position: relative;
-
 }
 
 .main .navMenu .nav .nav__more .nav__more__btn i {
   margin-right: 8px;
 }
 
-/* 네브메뉴 스타일링 : 5분 41초부터 다시*/
+/* 드롭다운 */
 .main .navMenu .nav .nav__more .nav__more__dropdownMenu {
-  border: 1px solid rgb(219, 219, 219);
- 
   position: absolute;
-  background-color: white;
-  
-  width: 150px;
-
-
-  bottom: -500px;
   left: 50px;
-  
+  bottom: 100%;                 /* 버튼 바로 위에 뜸 */
+  width: 150px;
+  background-color: white;
+  border: 1px solid rgb(219, 219, 219);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
 }
 
 .main .navMenu .nav .nav__more .nav__more__dropdownMenu.show {
-  position: absolute;
-  bottom: 90px;
-  transition: all 0.45s ease;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .main .navMenu .nav .nav__more .nav__more__dropdownMenu li {
   margin: 10px;
-  padding : 5px;
+  padding: 5px;
 }
 
 .main .navMenu .nav .nav__more .nav__more__dropdownMenu li:hover {
@@ -118,10 +119,6 @@
 
 .main .navMenu .nav .nav__more .nav__more__dropdownMenu i {
   margin-right: 10px;
-}
-
-.main .navMenu .nav .nav__more .nav__more__dropdownMenu .nav__menu__dropdownItem a {
-  color: black;
 }
 
 .main .container .story-area {
@@ -238,6 +235,11 @@
   cursor: pointer;
 }
 
+/* 2026-12-08 : 북마크 아이콘 커서 포인터 */
+main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__icon img.bookMarkIcon {
+  cursor: pointer;
+}
+
 /*게시물 내용*/
 .main
   .container
@@ -345,14 +347,27 @@
 
 }
 
-.profile-image {
-  border: 2px solid #8a3ab8;
-}
-
 .main .container .main-content .story-list {
   overflow: hidden;
   width: 500px;
 }
+
+.main .container .main-content .story-list .sl__item__header .profile-image {
+  border: 2px solid #8a3ab8;
+}
+
+.main .container .story-list .story-list__item .sl__item__header .showmore-area {
+  margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 20px;
+}
+
+.main .container .story-list .story-list__item .sl__item__header .showmore-area img {
+  width: 15px;
+  cursor: pointer;
+}
+
 
 /* 2024-09-11 : 여기까지함 */
 .main .container .main-content .profileCarousel {
@@ -361,6 +376,8 @@
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+
+  margin-bottom: 15px;
 }
 
 .main .container .main-content .profileCarousel .profileCarousel__img {

@@ -11,6 +11,9 @@
     height: 100vh;
     /* 불투명도 */
     opacity: 0;
+
+    border-right: 1px solid gainsboro;
+    border-left: 1px solid gainsboro;
 }
 
 .searchSection.show {
@@ -62,7 +65,7 @@
 }
 
 .searchSection__find .searchSection__desc p {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
 
     color: rgb(0, 149, 246);

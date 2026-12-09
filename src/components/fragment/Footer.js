@@ -21,7 +21,7 @@ const Footer = () => {
                         <li><Link href="#a">위치</Link></li>
                     </ul>
                     <div className="copy">
-                        <p>© 2024 Photogram-React By PARK JONG HEE</p>
+                        <p>© 2026 Photogram-React By PARK JONG HEE</p>
                     </div>
                 </div>
             </footer>

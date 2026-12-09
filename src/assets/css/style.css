@@ -161,69 +161,39 @@ button {
   color: #fff !important;
 }
 
-/* 2024-09-14 : 여기서부터 다시 아이콘 만들기 */
+.social__login {
+  display: flex; /* 1-1. 요소를 가로 일렬로 배치 */
+  justify-content: center;  /* 1-3. 기본 값이 flex-start이기 때문에 왼쪽으로 정렬되어있어 가운데로 재배치 */
+  gap: 20px; /* 1-4. 버튼 사이의 간격을 20px 준다. */
 
-.login__naver {
-  padding: 0.6em 1em;
-  border-radius: 0.25em;
-  font-size: 0.8rem;
+  padding-top : 10px; /* 1-8. 영역 위에 padding 10px */
+}
+
+.social__login button { 
+  /* 1-5. 버튼의 크기를 동일하게 설정 (40x40) */
+  width: 50px;
+  height: 50px;
+
+  /* 1-6. 영역의 요소를 가운데로 배치 */
   display: flex;
+  justify-content: center;
   align-items: center;
-  font-weight: 400;
-  box-shadow: var(--shadow-1);
-  background-color: #03C75A;
-  color: white;
-  width: 50%;
-  margin: 0 auto;
 
-  margin-top: 10px;
-
-}
-
-.login__naver__btn {
-  width: 100%;
+  /* 1-7. 버튼의 기본 속성 제거 */
   border: none;
-  outline: none;
-  background-color: inherit ;
-  color: white;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+
 }
 
-.login__naver img{
-  height:0.9rem;
-  margin-right: 0.7em;
-  margin-left: 0.2em;
+.social__login button img { /* 1-2. 버튼 이미지 크기를 줄인다.*/
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
 }
 
-.login__google {
-  margin-top: 10px;
+.social__login button img:hover {  /* 1-9. 버튼 후버시 그림자 */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
 }
-
-.login__google__btn {
-  width: 50%;
-  border: none;
-  outline: none;
-  background-color: inherit ;
-  color: white;
-}
-
-.login__google img {
-  width: 100%;
-}
-
-.login__facebook {
-  margin-top: 1px;
-}
-
-.login__facebook__btn {
-  width: 55%;
-  border: none;
-  outline: none;
-  background-color: inherit ;
-  color: white;
-}
-
-.login__facebook img {
-  width: 100%;
-}
-
-

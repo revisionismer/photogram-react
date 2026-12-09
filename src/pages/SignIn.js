@@ -1,15 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import '../assets/css/style.css';
 import Logo from '../assets/images/logo.jpg';
 
-import GoogleLogin from '../assets/images/google_signIn.svg';
-import FacebookLogin from '../assets/images/facebook_signIn.png';
-
 import axios from 'axios';
 
-import { Link, Navigate, json, useLocation, useNavigate, useParams } from 'react-router-dom';
+import NaverLogo from '../assets/images/naverLogo.png';
+import GoogleLogo from '../assets/images/googleLogo.png';
+import FacebookLogo from '../assets/images/facebookLogo.png';
 
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const SignIn = () => {
 
@@ -59,8 +59,7 @@ const SignIn = () => {
 
             alert(res.response.data.message);
             return;
-        }
-        )
+        })
 
     }
 
@@ -82,6 +81,38 @@ const SignIn = () => {
 
         window.location.href = url;
     }
+
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+    
+            if (!username) {
+                alert('아이디를 입력해주세요.');
+                return;
+            }
+    
+            if (!password) {
+                alert('비밀번호를 입력해주세요.');
+                return;
+            }
+            
+            document.getElementById('signInBtn').click();
+        }
+    };
+
+    // 포커싱 없을때도 엔터키 이벤트 동작하게
+    useEffect(() => {
+        
+        document.addEventListener('keydown', handleKeyDown);
+    
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+
+    }, []);
 
     return (
         <div className="container">
@@ -111,24 +142,24 @@ const SignIn = () => {
                             {/* 또는end */}
 
                             {/* Oauth 소셜로그인 */}
-                            <div className="login__naver">
-                                <button className='login__naver__btn' type='button' onClick={() => LoginNaver()} >
-                                    네이버 로그인
-                                    <img src='' alt=''></img>
-                                </button>
-                            </div>
+                            <div className='social__login'>
+                                <div className="login__naver">
+                                    <button className='login__naver__btn' type='button' onClick={() => LoginNaver()} >
+                                        <img src={NaverLogo} alt=''></img>
+                                    </button>
+                                </div>
 
-                            <div className="login__google">
-                                <button className='login__google__btn' type='button' onClick={() => LoginGoogle()} >
-                                    <img src={GoogleLogin} alt=''></img>
-                                </button>
+                                <div className="login__google">
+                                    <button className='login__google__btn' type='button' onClick={() => LoginGoogle()} >
+                                        <img src={GoogleLogo} alt=''></img>
+                                    </button>
+                                </div>
+                                <div className="login__facebook">
+                                    <button className='login__facebook__btn' type='button' onClick={() => LoginFacebook()} >
+                                        <img src={FacebookLogo} alt=''></img>
+                                    </button>
+                                </div>
                             </div>
-                            <div className="login__facebook">
-                                <button className='login__facebook__btn' type='button' onClick={() => LoginFacebook()} >
-                                    <img src={FacebookLogin} alt=''></img>
-                                </button>
-                            </div>
-                            {/* Oauth 소셜로그인end*/}
                         </div>
 
                         {/*계정이 없으신가요?*/}

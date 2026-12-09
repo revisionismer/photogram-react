@@ -15,6 +15,9 @@
   position: fixed;
   top: 0;
   z-index: 10;
+
+  border-left: 0;
+  border-right: 0;
 }
 
 .header .container {

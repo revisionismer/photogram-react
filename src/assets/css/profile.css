@@ -429,11 +429,13 @@
 #user-list {
   display: flex;
   width: 400px;
-  max-height: 400px;
+  max-height: 263px;
   overflow-y: auto;
   overflow-x: hidden;
   border-radius: 10px;
   background-color: white;
+
+  margin-top: 30px;
 }
 
 #user-list table {

@@ -4,7 +4,6 @@
 /*프로필셋팅 메인*/
 .main {
   padding-top: 54px;
-  background-color: #fafafa;
 }
 
 /*프로필셋팅 섹션*/
@@ -118,7 +117,7 @@
 }
 
 #tab-content {
-  padding-top: 100px;
+  padding-top: 50px;
   margin-bottom: 50px;
 }
 
