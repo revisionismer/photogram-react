@@ -29,7 +29,6 @@ import NavBottom from '../popup/NavBottom';
 
 const Story = () => {
 
-    // 2024-07-06 : modal 띄우는거 까지함
     const navigate = useNavigate();
 
     var ACCESS_TOKEN = getCookie('access_token');
@@ -77,6 +76,8 @@ const Story = () => {
     const [subscribeUsersCount, setSubscribeUsersCount] = useState([]);
 
     const [recommendUsers, setRecommendUsers] = useState([]);
+
+    const [chatBtnId, setChatBtnId] = useState(null);
 
     var page = 1;
 
@@ -265,7 +266,7 @@ const Story = () => {
             notificationSection.classList.toggle('show');
         })
 
-    }, [])
+    }, []);
 
     // 2024-10-17 : 여기까지
     useEffect(() => {
@@ -471,7 +472,9 @@ const Story = () => {
         }
     }, [])
 
-    // 2024-10-07 : 토글 작업 중
+    const [isCommentOpen, setIsCommentOpen] = useState(false);
+
+    // 2024-10-07 : 댓글 모달
     useEffect(() => {
         const parent = document.querySelector('#storyList');
         const commentSection = document.querySelector('.commentSection');
@@ -485,11 +488,11 @@ const Story = () => {
 
                 if (Number(chatBtnId)) {  // 2024-10-09 : chatBtnId 값이 있을때
 
-                    // 2024-10-06 : 토글시 해당 스토리 근처에서 모달창이 뜨게끔 해줘야함
-                    commentSection.style.top = `30%`;
-                    commentSection.style.left = `40%`;
-
                     commentSection.classList.toggle('show');
+                    setIsCommentOpen(prev => !prev);
+
+                    // 2026-12-12 : 현재 클릭한 chatBtnId(storyId)를 모달에 저장
+                    setChatBtnId(chatBtnId);
 
                     dim.classList.toggle('show');
                 }
@@ -500,17 +503,21 @@ const Story = () => {
             closeModal.addEventListener('click', (e) => {
                 commentSection.classList.remove('show');
                 dim.classList.remove('show');
+
+                setIsCommentOpen(false);
             })
 
             // 2024-10-09 : dim을 클릭해도 댓글 창이 사라지게 구현
             dim.addEventListener('click', (e) => {
                 commentSection.classList.remove('show');
                 dim.classList.remove('show');
+
+                setIsCommentOpen(false);
             });
 
         }
 
-    }, [])
+    }, []);
 
     useEffect(() => {
         const parent = document.querySelector('#storyList');
@@ -797,9 +804,8 @@ const Story = () => {
 
     }, [ACCESS_TOKEN, navigate]);
 
-
     useEffect(() => {
-        if(subscribeUsersCount > 0) {
+        if (subscribeUsersCount > 0) {
             window.addEventListener('scroll', onScroll);
 
             return () => {
@@ -809,7 +815,6 @@ const Story = () => {
     });
 
     useEffect(() => {
-
         const getStories = async () => {
             axios.get(`http://127.0.0.1:8080/api/images/s/story/all`,
                 {
@@ -1017,9 +1022,9 @@ const Story = () => {
             })
         }
         getRecommendUserList();
-    
+
     }, []);
-    
+
     // 2026-12-06 : 로그인 유저 정보를 다 불러와야할듯.
     useEffect(() => {
 
@@ -1028,15 +1033,15 @@ const Story = () => {
     // 2026-12-08 : 북마크 이벤트 연결, 다음에는 모달창 띄우기
     useEffect(() => {
         const parent = document.querySelector('#storyList');
-    
+
         if (parent !== null) {
             parent.addEventListener('click', (e) => {
-    
+
                 const bookmarkBtn = e.target.closest('[id^="storyBookmarkIcon_"]');
-    
+
                 if (bookmarkBtn) {
                     const imageId = bookmarkBtn.id.slice('storyBookmarkIcon_'.length);
-    
+
                     console.log('스토리 ID:', imageId);
                 }
             });
@@ -1084,51 +1089,51 @@ const Story = () => {
                 </section>
 
                 <section className="container">
-                    
+
                     <div className='main-content'>
 
                         {/* 전체 리스트 시작 */}
                         <article className="story-list" id="storyList">
 
-                            {/* 프로필 카루셀 */}    
-                            {subscribeUsersCount > 0 && 
-                            <div className='profileCarousel'>
-                                {subscribeUsers.map((subscribeUser, index) => {
-                                    return (
-                                        
-                                        <div className='profileCarousel__img' key={index}>
-                                            <img src={subscribeUser.profileImageUrl === null ? Person : `/profileImg/${subscribeUser.profileImageUrl}`} alt='' width={'100%'} height={'100%'} />
-                                            <p>{subscribeUser?.name?.length > 10 ? `${subscribeUser.name.slice(0, 10)}...` : subscribeUser?.name}</p>
-                                           
-                                        </div>
-                                    )
-                                })}
+                            {/* 프로필 카루셀 */}
+                            {subscribeUsersCount > 0 &&
+                                <div className='profileCarousel'>
+                                    {subscribeUsers.map((subscribeUser, index) => {
+                                        return (
 
-                                <div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
+                                            <div className='profileCarousel__img' key={index}>
+                                                <img src={subscribeUser.profileImageUrl === null ? Person : `/profileImg/${subscribeUser.profileImageUrl}`} alt='' width={'100%'} height={'100%'} />
+                                                <p>{subscribeUser?.name?.length > 10 ? `${subscribeUser.name.slice(0, 10)}...` : subscribeUser?.name}</p>
+
+                                            </div>
+                                        )
+                                    })}
+
+                                    <div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div>
+                                    <div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div><div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div><div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div><div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div><div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div><div className='profileCarousel__img' >
+                                        <img src={Person} alt='' width={'100%'} height={'100%'} />
+                                        <p>테스트</p>
+                                    </div>
                                 </div>
-                                <div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
-                                </div><div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
-                                </div><div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
-                                </div><div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
-                                </div><div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
-                                </div><div className='profileCarousel__img' >
-                                    <img src={Person} alt='' width={'100%'} height={'100%'} />
-                                    <p>테스트</p>       
-                                </div>
-                            </div>
-                            }  
+                            }
                             {/*스토리 아이템*/}
                             {stories.map((story, index) => {
                                 return (
@@ -1141,7 +1146,7 @@ const Story = () => {
                                                 <div>{story.username?.length > 20 ? `${story.username.slice(0, 20)}...` : story?.username}</div>
                                             </div>
                                             <div className='showmore-area'>
-                                                <img className='showmore-image' src={ShowMore}/>
+                                                <img className='showmore-image' src={ShowMore} />
                                             </div>
                                         </div>
                                         <div className="sl__item__img">
@@ -1164,7 +1169,7 @@ const Story = () => {
                                                     <button><img id={`storyShareIcon_${story.imageId}`} className='shareImgIcon' src={ShareIcon} alt='' width={25} height={25}></img></button>
                                                 </div>
                                                 <button id={'storyBookmarkIcon_' + story.imageId}>
-                                                    <img className='bookmarkIcon' src={true === true ? bookmark_white : bookmark_black} alt='' width={25} height={25}></img> 
+                                                    <img className='bookmarkIcon' src={true === true ? bookmark_white : bookmark_black} alt='' width={25} height={25}></img>
                                                 </button>
 
                                             </div>
@@ -1172,25 +1177,7 @@ const Story = () => {
                                             <div className="sl__item__contents__content">
                                                 <p>{story.caption}</p>
                                             </div>
-                                            <div id={`storyCommentList_${story.imageId}`}>
-                                                {story.comments.map((comment, index) =>
-                                                    <div key={index} className="sl__item__contents__comment" id={`storyCommentItem_${comment.commentId}`}>
-                                                        <p>
-                                                            <b>{comment.username.length > 10 ? comment.username.slice(0, 10) + '...' : comment.username} :</b> {comment.content}
-                                                        </p>
-                                                        {story.comments[index].userId === loginUser.id ?
-                                                            <button><i id={`deleteCommentBtn_${comment.commentId}`} className="fas fa-times"></i></button>
-                                                            :
-                                                            ''
-                                                        }
-                                                    </div>
-                                                )}
 
-                                            </div>
-                                            <div className="sl__item__input">
-                                                <input type="text" placeholder="댓글 달기..." id={`storyCommentInput_${story.imageId}`} />
-                                                <button id={`commentBtn_${story.imageId}`}>게시</button>
-                                            </div>
                                         </div>
                                     </div>
                                 );
@@ -1220,39 +1207,39 @@ const Story = () => {
                                     <Link>모두보기</Link>
                                 </div>
                                 <div className='recommendUser__friends__list'>
-                            {recommendUsers.map((recommendUser, index) => {
+                                    {recommendUsers.map((recommendUser, index) => {
 
-                                return (
-                                    <div className='recommendUser__friends__container' key={index}>
-                                        <div className='recommendUser__friends__left'>
-                                            <div className='recommendUser__friends__img'>
-                                                <img src={recommendUser.profileImageUrl === null ? Person : `/profileImg/${recommendUser.profileImageUrl}`} alt=''/>
-                                            </div>
-                                            <div>
-                                                <p className='recommendUser__friends__name'>
-                                                    {recommendUser?.username?.length > 20 ? `${recommendUser.username.slice(0, 20)}...` : recommendUser?.username}
-                                                </p>
-                                                <p className='recommendUser__friends__state'>
-                                                    {recommendUser.status}
-                                                </p>
-                                            </div>
-                                        </div>
+                                        return (
+                                            <div className='recommendUser__friends__container' key={index}>
+                                                <div className='recommendUser__friends__left'>
+                                                    <div className='recommendUser__friends__img'>
+                                                        <img src={recommendUser.profileImageUrl === null ? Person : `/profileImg/${recommendUser.profileImageUrl}`} alt='' />
+                                                    </div>
+                                                    <div>
+                                                        <p className='recommendUser__friends__name'>
+                                                            {recommendUser?.username?.length > 20 ? `${recommendUser.username.slice(0, 20)}...` : recommendUser?.username}
+                                                        </p>
+                                                        <p className='recommendUser__friends__state'>
+                                                            {recommendUser.status}
+                                                        </p>
+                                                    </div>
+                                                </div>
 
-                                        <div className='recommendUser__friends__right'>
-                                            구독
-                                        </div>
-                                    </div>
-                                );
-                            })}
+                                                <div className='recommendUser__friends__right'>
+                                                    구독
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
 
                                     <div className='recommendUser__friends__container'>
                                         <div className='recommendUser__friends__left'>
                                             <div className='recommendUser__friends__img'>
-                                                <img src={Person} alt=''/>
+                                                <img src={Person} alt='' />
                                             </div>
                                             <div>
                                                 <p className='recommendUser__friends__name'>
-                                                   테스터 
+                                                    테스터
                                                 </p>
                                                 <p className='recommendUser__friends__state'>
                                                     안녕
@@ -1268,11 +1255,11 @@ const Story = () => {
                                     <div className='recommendUser__friends__container'>
                                         <div className='recommendUser__friends__left'>
                                             <div className='recommendUser__friends__img'>
-                                                <img src={Person} alt=''/>
+                                                <img src={Person} alt='' />
                                             </div>
                                             <div>
                                                 <p className='recommendUser__friends__name'>
-                                                   테스터 
+                                                    테스터
                                                 </p>
                                                 <p className='recommendUser__friends__state'>
                                                     안녕
@@ -1288,11 +1275,11 @@ const Story = () => {
                                     <div className='recommendUser__friends__container'>
                                         <div className='recommendUser__friends__left'>
                                             <div className='recommendUser__friends__img'>
-                                                <img src={Person} alt=''/>
+                                                <img src={Person} alt='' />
                                             </div>
                                             <div>
                                                 <p className='recommendUser__friends__name'>
-                                                   테스터 
+                                                    테스터
                                                 </p>
                                                 <p className='recommendUser__friends__state'>
                                                     안녕
@@ -1308,11 +1295,11 @@ const Story = () => {
                                     <div className='recommendUser__friends__container'>
                                         <div className='recommendUser__friends__left'>
                                             <div className='recommendUser__friends__img'>
-                                                <img src={Person} alt=''/>
+                                                <img src={Person} alt='' />
                                             </div>
                                             <div>
                                                 <p className='recommendUser__friends__name'>
-                                                   테스터 
+                                                    테스터
                                                 </p>
                                                 <p className='recommendUser__friends__state'>
                                                     안녕
@@ -1328,11 +1315,11 @@ const Story = () => {
                                     <div className='recommendUser__friends__container'>
                                         <div className='recommendUser__friends__left'>
                                             <div className='recommendUser__friends__img'>
-                                                <img src={Person} alt=''/>
+                                                <img src={Person} alt='' />
                                             </div>
                                             <div>
                                                 <p className='recommendUser__friends__name'>
-                                                   테스터 
+                                                    테스터
                                                 </p>
                                                 <p className='recommendUser__friends__state'>
                                                     안녕
@@ -1345,7 +1332,7 @@ const Story = () => {
                                         </div>
                                     </div>
 
-                            </div>
+                                </div>
 
                             </div>
                         </article>
@@ -1359,7 +1346,7 @@ const Story = () => {
                 <Message />
                 <Notification />
                 <Reels />
-                <Comment />
+                <Comment storyId={chatBtnId} isCommentOpen={isCommentOpen} />
                 <Share />
                 <WriteStory />
 
@@ -1374,3 +1361,27 @@ const Story = () => {
 };
 
 export default Story;
+
+
+/**
+ <div id={`storyCommentList_${story.imageId}`}>
+                                                {story.comments.map((comment, index) =>
+                                                    <div key={index} className="sl__item__contents__comment" id={`storyCommentItem_${comment.commentId}`}>
+                                                        <p>
+                                                            <b>{comment.username.length > 10 ? comment.username.slice(0, 10) + '...' : comment.username} :</b> {comment.content}
+                                                        </p>
+                                                        {story.comments[index].userId === loginUser.id ?
+                                                            <button><i id={`deleteCommentBtn_${comment.commentId}`} className="fas fa-times"></i></button>
+                                                            :
+                                                            ''
+                                                        }
+                                                    </div>
+                                                )}
+
+                                            </div>
+
+  <div className="sl__item__input">
+                                                <input type="text" placeholder="댓글 달기..." id={`storyCommentInput_${story.imageId}`} />
+                                                <button id={`commentBtn_${story.imageId}`}>게시</button>
+                                            </div>
+ */
