@@ -8,7 +8,7 @@
 
   padding-top: 54px;
 
-  border-left :1px solid gainsboro;
+  border-left: 1px solid gainsboro;
 
   min-height: 150vh;
 }
@@ -32,7 +32,8 @@
   position: fixed;
   top: 0;
   bottom: 0;
-  width: 200px;                 /* navMenu 폭과 맞춤 */
+  width: 200px;
+  /* navMenu 폭과 맞춤 */
   box-sizing: border-box;
   padding: 30px 0 20px 24px;
 
@@ -69,7 +70,8 @@
 
 /* 더보기 */
 .main .navMenu .nav .nav__more {
-  position: relative;           /* 드롭다운 기준을 여기로 */
+  position: relative;
+  /* 드롭다운 기준을 여기로 */
   width: 130px;
 }
 
@@ -91,7 +93,8 @@
 .main .navMenu .nav .nav__more .nav__more__dropdownMenu {
   position: absolute;
   left: 50px;
-  bottom: 100%;                 /* 버튼 바로 위에 뜸 */
+  bottom: 100%;
+  /* 버튼 바로 위에 뜸 */
   width: 150px;
   background-color: white;
   border: 1px solid rgb(219, 219, 219);
@@ -155,12 +158,7 @@
 }
 
 /*리스트 아이템 헤더 이미지영역 박스*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__header
-  div:nth-child(1) {
+.main .container .story-list .story-list__item .sl__item__header div:nth-child(1) {
   width: 40px;
   height: 40px;
   padding: 3px;
@@ -169,13 +167,7 @@
 }
 
 /*리스트 아이템 헤더 실제이미지*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__header
-  div:nth-child(1)
-  img {
+.main .container .story-list .story-list__item .sl__item__header div:nth-child(1) img {
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -202,35 +194,24 @@
 .main .container .story-list .story-list__item .sl__item__contents {
   display: flex;
   flex-direction: column;
-  
+
 }
 
 /*좋아요 버튼영역*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents
-  .sl__item__contents__icon {
+.main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__icon {
   height: 40px;
-  padding: 5px 0;     
-  
+  padding: 5px 0;
+
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between;
 }
 
 /*좋아요 실제 버튼*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents
-  .sl__item__contents__icon
-  button {
+.main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__icon button {
   background-color: transparent;
   width: 40px;
   font-size: 25px;
-  
+
   border: 0;
   cursor: pointer;
 }
@@ -241,53 +222,35 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
 }
 
 /*게시물 내용*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents
-  .sl__item__contents__content {
+.main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__content {
   padding: 5px 15px;
 }
 
 /*게시물 like 갯수스타일*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents .like{
-	background-color: transparent;
-	border: 0;
-	color: #aaa;
-	font-size: 14px;
-	margin-bottom: 5px;
-	text-indent: 15px;
+.main .container .story-list .story-list__item .sl__item__contents .like {
+  background-color: transparent;
+  border: 0;
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 5px;
+  text-indent: 15px;
 }
+
 /*게시물 좋아요 count값 */
-.main
-  .container
-  .story-list
-  .story-list__item
-.sl__item__contents .like b{
-	margin-right: 5px;
+.main .container .story-list .story-list__item .sl__item__contents .like b {
+  margin-right: 5px;
 }
 
 /*태그영역*/
-.sl__item__contents__tags{
+.sl__item__contents__tags {
   height: 40px;
-  padding: 5px 10px;  
+  padding: 5px 10px;
   color: #0080ff;
 }
 
 /*코멘트 = 댓글 */
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents
-  .sl__item__contents__comment
-  {
-  display:flex;
+.main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__comment {
+  display: flex;
   justify-content: space-between;
   align-items: flex-start;
   background-color: transparent;
@@ -298,12 +261,12 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
 }
 
 /*댓글 삭제버튼*/
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents
-.sl__item__contents__comment button{ border: none; outline: none; background: #fff; cursor: pointer;}
+.main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__comment button {
+  border: none;
+  outline: none;
+  background: #fff;
+  cursor: pointer;
+}
 
 /* 댓글 입력창*/
 .main .container .story-list .story-list__item .sl__item__input {
@@ -318,6 +281,7 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
   border: 0;
   padding-left: 15px;
 }
+
 /* 입력하기 버튼 */
 .main .container .story-list .story-list__item .sl__item__input button {
   flex: 1;
@@ -330,14 +294,7 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
 }
 
 /* Event */
-.main
-  .container
-  .story-list
-  .story-list__item
-  .sl__item__contents
-  .sl__item__contents__icon
-  button:first-child
-  .active {
+.main .container .story-list .story-list__item .sl__item__contents .sl__item__contents__icon button:first-child .active {
   color: red;
 }
 
@@ -413,7 +370,7 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
   background-color: white;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  
+
   max-height: 300px;
   overflow-y: auto;
 }
@@ -554,14 +511,13 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
   .main .container {
     width: 100%;
     margin-left: 70px
-    
   }
 
 }
 
 /* 미디어 쿼리(반응형) :  */
 @media screen and (min-width : 498px) and (max-width : 767px) {
-.recommendUser {
+  .recommendUser {
     display: none;
   }
 
@@ -572,19 +528,18 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
   .main .container {
     width: 100%;
     margin-left: 70px
-    
   }
 
   .main .container .main-content {
     grid-template-columns: 1fr;
-  
+
   }
 
   .footer {
     display: none;
   }
 
-  
+
 }
 
 /* 미디어 쿼리(반응형) :  */
@@ -594,7 +549,6 @@ main .container .story-list .story-list__item .sl__item__contents .sl__item__con
   }
 
 }
+
 /* 미디어 쿼리(반응형) :  */
-@media screen and (min-width : 992px) {
-  
-}
+@media screen and (min-width : 992px) {}

@@ -1,146 +1,190 @@
 .commentSection {
     position: fixed;
-    
-    /* left: 200px; */
-    left: -350px;
-    padding: 15px 15px;
 
+    left: 50%;
+    /* 변경: -350px → 50% */
+    top: 50%;
+    /* 추가 */
+    transform: translate(-50%, -50%);
+    /* 추가 */
+
+    padding: 15px 15px;
     background-color: white;
 
-    width: 350px;
-    /* 불투명도 */
+    width: 1100px;
+    /* 변경: 350px → 1100px */
+    height: 620px;
+    /* 추가 */
     opacity: 0;
+
+    pointer-events: none;
+    /* 추가: 숨겨져 있을 때 클릭 통과 */
 }
 
 .commentSection.show {
     position: fixed;
-    
-    left: 200px;
-    padding: 15px 15px;
 
+    left: 50%;
+    /* 변경: 200px → 50% */
+    top: 50%;
+    /* 추가 */
+    transform: translate(-50%, -50%);
+    /* 추가 */
+
+    padding: 15px 15px;
     background-color: white;
 
-    width: 350px;
+    width: 1100px;
+    /* 변경: 350px → 1100px */
+    height: 620px;
+    /* 추가 */
 
     transition: all 0.3s ease;
-    /* 불투명도 */
     opacity: 1;
-
+    /* 불투명도 */
     z-index: 11;
+    pointer-events: auto;
+    /* 추가: 모달이 열리면 클릭 가능 */
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalHeader {
+.commentSection .commentSection__modalDialog {
+    width: 100%;
+    height: 100%;
+}
+
+.commentSection__modalDialog .commentSection__modalContent {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* 왼쪽 게시물 이미지 영역 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__left {
+    width: 60%;
+    height: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding-right: 14px;
+    box-sizing: border-box;
+}
+
+/* 오른쪽 댓글 영역 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalHeader {
     display: flex;
     /* 수직 정렬*/
     justify-content: space-between;
     align-items: center;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalHeader h1 {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalHeader h1 {
     font-size: 20px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comment__left 
-.commentSection__comment__img img, 
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comment__left .commentSection__comment__img img,
 .commentSection__comment__right img,
-.commentSection__response
-.commentSection__response__left
-.commentSection__response__img img,
+.commentSection__response .commentSection__response__left .commentSection__response__img img,
 .commentSection__response__right img,
-.commentSection__modalFooter
-.commentSection__modalFooter__container img {
+.commentSection__modalFooter .commentSection__modalFooter__container img {
     width: 35px;
     height: 35px;
     border-radius: 50%;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalHeader button {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalHeader button {
     border: none;
     outline: none;
     background: #fff;
     cursor: pointer;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalHeader button i {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalHeader button i {
     font-size: 22px;
     opacity: 0.5;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalHeader button i:hover {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalHeader button i:hover {
     opacity: 1;
     cursor: pointer;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody {
-    border-top: 1px solid #dee2e6;
-    border-bottom: 1px solid #dee2e6;
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
 
-    margin : 16px 0px;
+    border-top: 1px solid #efefef;
+    border-bottom: 1px solid #efefef;
+
+    margin: 16px 0;
     padding: 16px 0px;
+    box-sizing: border-box;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody 
-.commentSection__comments 
-.commentSection__comments button {
-    
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+}
+
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left {
+    flex: 1;
+    min-width: 0;
+}
+
+/* [추가] 프로필 이미지 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* [추가] 닉네임 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__nickname {
+    display: inline;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+/* [추가] 댓글 내용 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comments button {
+
     font-size: 15px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment, .commentSection__response {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment,
+.commentSection__response {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__nickname {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__nickname {
     font-size: 14px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__reply {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__reply {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -148,56 +192,24 @@
     padding-left: 8px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__img
-.commentSection__comment__reply
-.commentSection__comment__recomment, .commentSection__comment__translation {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img .commentSection__comment__reply .commentSection__comment__recomment,
+.commentSection__comment__translation {
     background-color: white;
     border: none;
     color: grey;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__img
-.commentSection__comment__see_comment {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img .commentSection__comment__see_comment {
     margin-top: 8px;
     padding-left: 8px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__img
-.commentSection__comment__see_comment button {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img .commentSection__comment__see_comment button {
     background-color: white;
-    border: none;   
+    border: none;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__img
-.commentSection__comment__see_comment {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img .commentSection__comment__see_comment {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -205,99 +217,76 @@
     padding-left: 20px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__left
-.commentSection__comment__img
-.commentSection__comment__see_comment
-.commentSection__comment__showComment, .commentSection__comment__hideComment {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img .commentSection__comment__see_comment .commentSection__comment__showComment,
+.commentSection__comment__hideComment {
     color: grey;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__right {
-    position: relative;
-    bottom: 30px;
+/* [수정] 하트와 좋아요 숫자 정렬 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: static;
+    flex-shrink: 0;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__comment
-.commentSection__comment__right button {
-    border: none;
-    outline: none;
-    background: #fff;
+/* [수정] 하트 버튼 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__right button {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
 }
 
+/* [수정] 하트 아이콘 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__right button i {
+    display: block;
+    line-height: 1;
+}
+
+/* [수정] 좋아요 숫자 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__right p {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    position: relative;
+    top: -1px;
+}
+
 /* 2024-10-03 : 여기까지 */
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__response {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__response {
     padding-left: 16px;
     padding-top: 14px;
     margin-bottom: 16px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__response
-.commentSection__response__left
-.commentSection__response__nickname {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__response .commentSection__response__left .commentSection__response__nickname {
     font-size: 14px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__response
-.commentSection__response__right button {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__response .commentSection__response__right button {
     border: none;
     outline: none;
     background: #fff;
     cursor: pointer;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__response
-.commentSection__response__right, .commentSection__response__left button {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__response .commentSection__response__right,
+.commentSection__response__left button {
     border: none;
     outline: none;
     background: #fff;
     cursor: pointer;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__response
-.commentSection__response__reply {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__response .commentSection__response__reply {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -305,24 +294,98 @@
     padding-left: 8px;
 }
 
-.commentSection 
-.commentSection__modalDialog 
-.commentSection__modalContent
-.commentSection__modalBody
-.commentSection__comments
-.commentSection__response
-.commentSection__response__right, .commentSection__response__left
-.commentSection__response__reply button {
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__modalBody .commentSection__comments .commentSection__response .commentSection__response__right,
+.commentSection__response__left .commentSection__response__reply button {
     color: grey;
 }
 
 /* 2024-10-05 : 여기까지 */
-.commentSection__modalFooter
-.commentSection__modalFooter__container input {
+.commentSection__modalFooter .commentSection__modalFooter__container input {
     border: none;
     outline: none;
 
     position: relative;
     bottom: 12px;
     padding-left: 8px;
+}
+
+.sl__item__contents .sl__item__contents__comment button {
+    border: none;
+    outline: none;
+    background: #fff;
+    cursor: pointer;
+}
+
+.commentSection__modalFooter .sl__item__input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 12px 15px;
+    margin: 0;
+    gap: 10px;
+}
+
+/* [추가] 댓글 입력창 */
+.commentSection__modalFooter .sl__item__input input {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    padding: 12px 15px 12px 5px;
+    border: 1px solid #dbdbdb;
+    border-radius: 0;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* [추가] 게시 버튼 */
+.commentSection__modalFooter .sl__item__input button {
+    border: none;
+    background: none;
+    color: #0095f6;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+/* [추가] 댓글 한 줄 전체 정렬 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+/* [추가] 댓글 왼쪽 영역 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+}
+
+/* [추가] 프로필 사진과 댓글 정보 영역 */
+/* [수정] 프로필 사진과 댓글 정보 영역 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 10px;
+    align-items: start;
+}
+
+/* [추가] 프로필 사진 */
+/* [수정] 프로필 사진 */
+.commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment .commentSection__comment__left .commentSection__comment__img img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
 }
