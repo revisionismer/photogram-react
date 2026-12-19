@@ -47,6 +47,85 @@ const Comment = (props) => {
 
     const [story, setStory] = useState([]);
 
+    const commentSubmit = () => {
+
+        const commentInput = document.getElementById(`storyCommentInput_${story.imageId}`);
+
+        let commentObject = {
+            content: commentInput.value,
+            imageId: story.imageId,
+            userId: loginUser.id
+        };
+
+        if (commentObject.content === "") {
+            alert("댓글을 작성해주세요.");
+            commentInput.focus();
+            return;
+        }
+
+        console.log(commentObject);
+
+        axios.post(`http://127.0.0.1:8080/api/comments`,
+            JSON.stringify(commentObject),
+            {
+                headers: {
+                    'Content-Type': 'application/json; charset=UTF-8',
+                    'Authorization': 'Bearer ' + ACCESS_TOKEN
+                }
+            }).then(function (res) {
+                console.log(res);
+
+                let comment = res.data.data;
+
+                // [추가] 댓글 HTML 생성
+                let content =
+                    `<div class="commentSection__comment__left">` +
+                    `<div class="commentSection__comment__img">` +
+                    `<img src="${comment.profileImageUrl === null ? Person : `/profileImg/${comment.profileImageUrl}`}" alt="">` +
+                    `<p class="commentSection__comment__nickname">${comment.username}</p>` +
+                    `<p>${comment.content}</p>` +
+                    `</div>` +
+                    `</div>` +
+                    `<div class="commentSection__comment__right">` +
+                    `<button><i class="far fa-heart"></i></button>` +
+                    `<p>0</p>` +
+                    `${comment.userId === loginUser.id ?
+                        `<button><i id="deleteCommentBtn_${comment.commentId}" class="fas fa-times"></i></button>`
+                        : ''
+                    }` +
+                    `</div>`;
+
+                let newComment = document.createElement('div');
+                newComment.innerHTML = content;
+                newComment.setAttribute("class", "commentSection__comment");
+                newComment.setAttribute("id", `storyCommentItem_${comment.commentId}`);
+
+                // [추가] 모달 댓글 영역에 추가
+                let commentListArea = document.querySelector('.commentSection__comments');
+                commentListArea.appendChild(newComment);
+
+                // [추가] 댓글 입력창 초기화
+                commentInput.value = "";
+
+            }).catch(function (res) {
+                console.log(res);
+
+                if (res.code === "ERR_NETWORK") {
+                    console.log("서버와의 연결이 되어 있지 않습니다.");
+                    return false;
+                }
+
+                if (res.response.status === 400 || res.response.status === 401 || res.response.status === 403) {
+
+                    alert(res.response.data.message);
+                    deleteCookie('access_token');
+                    navigate("/signin");
+                    return;
+                }
+            })
+
+    };
+
     useEffect(() => {
 
         const storyId = Number(props.storyId);
@@ -142,145 +221,28 @@ const Comment = (props) => {
                                         </div>
 
                                         <div className='commentSection__comment__right'>
-                                            {story.comments[index].userId === loginUser.id ?
-                                                <button><i id={`deleteCommentBtn_${comment.commentId}`} className="fas fa-times"></i></button>
-                                                :
-                                                ''
-                                            }
                                             <button>
                                                 <i className='far fa-heart'></i>
                                             </button>
                                             <p>0</p>
+
+                                            {story.comments[index].userId === loginUser.id ?
+                                                <button><i id={`deleteCommentBtn_${comment.commentId}`} className="fas fa-times"></i></button>
+
+                                                :
+                                                ''
+                                            }
                                         </div>
                                     </div>
                                 ))}
-                                {/* [추가] 임시 테스트 댓글 */}
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_one</p>
-                                            <p>안녕하세요! 사진 정말 멋지네요.</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
 
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_two</p>
-                                            <p>분위기가 너무 좋습니다! 😊</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
-                                <div className='commentSection__comment'>
-                                    <div className='commentSection__comment__left'>
-                                        <div className='commentSection__comment__img'>
-                                            <img src={Person} alt='' />
-                                            <p className='commentSection__comment__nickname'>user_three</p>
-                                            <p>좋은 사진 잘 보고 갑니다!</p>
-                                        </div>
-                                    </div>
-                                    <div className='commentSection__comment__right'>
-                                        <button><i className='far fa-heart'></i></button>
-                                        <p>0</p>
-                                    </div>
-                                </div>
                             </div>
                         </div>
 
                         <div className='commentSection__modalFooter'>
                             <div className="sl__item__input">
                                 <input type="text" placeholder="댓글 달기..." id={`storyCommentInput_${story.imageId}`} />
-                                <button id={`commentBtn_${story.imageId}`}>게시</button>
+                                <button id={`commentBtn_${story.imageId}`} onClick={commentSubmit}>게시</button>
                             </div>
                         </div>
                     </div>

@@ -227,7 +227,8 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    position: static;
+    /* 2026-12-18 : 하트랑 삭제버튼 나란히*/
+    flex-direction: column;
     flex-shrink: 0;
 }
 
@@ -355,6 +356,7 @@
 .commentSection .commentSection__modalDialog .commentSection__modalContent .commentSection__right .commentSection__modalBody .commentSection__comments .commentSection__comment {
     display: flex;
     justify-content: space-between;
+
     align-items: flex-start;
     width: 100%;
     margin-bottom: 20px;
@@ -389,3 +391,5 @@
     border-radius: 50%;
     object-fit: cover;
 }
+
+/* 2026-12-18 : 본인이 작성한 댓글이면 x가 있을테니 블록으로 배치 */
